@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点评 - 读书乐趣</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="1.jpg" alt="Logo" class="logo-img">
+                </a>
+                <div class="nature-quote animation">大自然既能适应我们的长处，也能适应我们的弱点。</div>
+            </div>
+            <ul>
+                <li><a href="index.html">主页</a></li>
+                <li><a href="random.html">随机推荐</a></li>
+                <li><a href="review.html">点评</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="review-section">
+            <div class="review-controls">
+                <h2>点评</h2>
+                <div class="review-actions">
+                    <div class="view-mode">
+                        <button id="view-by-time" class="active">时间</button>
+                        <button id="view-by-book">书名</button>
+                        <div id="calendar-container" class="calendar-container">
+                            <div id="calendar" class="calendar">
+                                <div class="calendar-header">
+                                    <button id="prev-month">‹</button>
+                                    <h3 id="current-month"></h3>
+                                    <button id="next-month">›</button>
+                                </div>
+                                <div class="calendar-body">
+                                    <div class="weekdays">
+                                        <div>日</div>
+                                        <div>一</div>
+                                        <div>二</div>
+                                        <div>三</div>
+                                        <div>四</div>
+                                        <div>五</div>
+                                        <div>六</div>
+                                    </div>
+                                    <div id="calendar-days" class="calendar-days"></div>
+                                </div>
+                                <div class="calendar-footer">
+                                    <div id="confirm-date" class="confirm-date">
+                                        <div class="confirm-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="book-search-container" class="book-search-container">
+                            <div id="book-search-box" class="book-search-box">
+                                <div class="search-header">
+                                    <h3>搜索书籍</h3>
+                                </div>
+                                <div class="search-body">
+                                    <input type="text" id="book-title-search" placeholder="输入书籍名称...">
+                                    <div id="book-search-results" class="book-search-results"></div>
+                                </div>
+                                <div class="search-footer">
+                                    <div id="confirm-book" class="confirm-book">
+                                        <div class="confirm-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="batch-delete" class="batch-delete-btn">
+                        <svg viewBox="0 0 448 512" class="svgIcon">
+                            <path
+                                d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="review-display">
+                <div id="review-list"></div>
+            </div>
+        </section>
+
+        <section class="review-input-section">
+            <div class="review-input">
+                <div class="input-container">
+                    <div class="combined-input">
+                        <div class="book-search">
+                            <input type="text" id="book-search" placeholder="搜索书籍...">
+                            <div id="search-results" class="search-results"></div>
+                        </div>
+                        <textarea id="review-text" placeholder="写下你的评论..."></textarea>
+                    </div>
+                </div>
+                <div class="submit-container">
+                    <button id="submit-review" class="star-button"></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>评论操作</h3>
+            <div class="modal-buttons">
+                <button id="edit-review">修改</button>
+                <button id="delete-review">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>书籍操作</h3>
+            <div class="modal-buttons">
+                <button id="add-book-review">增加</button>
+                <button id="delete-book-reviews">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-review-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>修改评论</h3>
+            <textarea id="edit-review-text" placeholder="修改你的评论..."></textarea>
+            <div class="modal-buttons">
+                <button id="save-review">保存</button>
+                <button id="cancel-edit">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- 评论删除模态框 -->
+    <div id="comment-delete-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>删除确认</h3>
+            <p>你确定要删除这条评论吗？</p>
+            <div class="modal-buttons">
+                <button id="confirm-comment-delete">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 时间编辑模态框 -->
+    <div id="time-edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>编辑时间</h3>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label for="start-date">开始时间：</label>
+                    <input type="date" id="start-date" class="date-input">
+                </div>
+                <div class="form-group">
+                    <label for="end-date">结束时间：</label>
+                    <input type="date" id="end-date" class="date-input">
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="save-time">保存</button>
+                <button id="cancel-time">取消</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

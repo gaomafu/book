@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>读书乐趣</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="logo-container">
+        <a href="index.html" class="logo-link">
+          <img src="1.jpg" alt="Logo" class="logo-img">
+        </a>
+        <div class="nature-quote animation">大自然既能适应我们的长处，也能适应我们的弱点。</div>
+      </div>
+      <ul>
+        <li><a href="index.html">主页</a></li>
+        <li><a href="random.html">随机推荐</a></li>
+        <li><a href="review.html">点评</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="featured-books">
+      <h2>推荐书籍</h2>
+      <div id="featured-books-container"></div>
+    </section>
+
+    <section class="all-books">
+      <h2>全部书籍</h2>
+      <div id="all-books-container"></div>
+    </section>
+  </main>
+
+  <div id="delete-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>删除确认</h3>
+      <p>请选择要删除的内容：</p>
+      <div class="modal-buttons">
+        <button id="remove-from-featured" style="background-color: #1340bd; color: white;">推荐<br>书籍</button>
+        <button id="clear-start-time">开始<br>时间</button>
+        <button id="delete-all" style="background-color: #d61c1c; color: white;">全部</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 时间编辑模态框 -->
+  <div id="time-edit-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>编辑时间</h3>
+      <div class="modal-form">
+        <div class="form-group">
+          <label for="start-date">开始时间：</label>
+          <input type="date" id="start-date" class="date-input">
+        </div>
+        <div class="form-group">
+          <label for="end-date">结束时间：</label>
+          <input type="date" id="end-date" class="date-input">
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button id="save-time">保存</button>
+        <button id="cancel-time">取消</button>
+        <button id="clear-time" style="background-color: #999;">清除时间</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

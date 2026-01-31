@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机推荐 - 读书乐趣</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <img src="1.jpg" alt="Logo" class="logo-img">
+                </a>
+                <div class="nature-quote animation">大自然既能适应我们的长处，也能适应我们的弱点。</div>
+            </div>
+            <ul>
+                <li><a href="index.html">主页</a></li>
+                <li><a href="random.html">随机推荐</a></li>
+                <li><a href="review.html">点评</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="random-recommendation">
+            <h2>随机推荐</h2>
+            <button id="random-btn">随机推荐一本书</button>
+            <div id="recommended-book"></div>
+        </section>
+
+        <section class="history-recommendation">
+            <h2>历史推荐</h2>
+            <div id="history-books"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

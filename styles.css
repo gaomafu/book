@@ -1,0 +1,1410 @@
+@font-face {
+    font-family: '汇文明朝体';
+    src: url('汇文明朝体.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'LingDongQiCheChunTang';
+    src: url('LingDongQiCheChunTang-2.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'RuYinZouZhangKai';
+    src: url('nzgrRuYinZouZhangKai.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+    font-family: '汇文明朝体', Arial, sans-serif;
+}
+
+/* 按钮动态效果 */
+.book-actions button,
+.modal-buttons button,
+.batch-delete-btn,
+#edit-review,
+#delete-review,
+#delete-book-reviews {
+    position: relative;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.book-actions button:active,
+.modal-buttons button:active,
+.batch-delete-btn:active,
+#edit-review:active,
+#delete-review:active,
+#delete-book-reviews:active {
+    transform: scale(0.96);
+}
+
+.book-actions button:before,
+.book-actions button:after,
+.modal-buttons button:before,
+.modal-buttons button:after,
+.batch-delete-btn:before,
+.batch-delete-btn:after,
+#edit-review:before,
+#edit-review:after,
+#delete-review:before,
+#delete-review:after,
+#delete-book-reviews:before,
+#delete-book-reviews:after {
+    position: absolute;
+    content: "";
+    width: 150%;
+    left: 50%;
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: -1000;
+    background-repeat: no-repeat;
+}
+
+/* 新增按钮样式 */
+#edit-review {
+    background-color: #1340bd;
+    color: #fdf3f3;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#delete-review,
+#delete-book-reviews {
+    background-color: #d61c1c;
+    color: #fdf3f3;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 为不同颜色的按钮定义不同的气泡效果 */
+/* 红色按钮 */
+.book-actions .delete-btn:hover:before,
+#delete-permanently:hover:before,
+.batch-delete-btn:hover:before,
+#delete-review:hover:before,
+#delete-book-reviews:hover:before {
+    top: -70%;
+    background-image: radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, transparent 20%, #d61c1c 20%, transparent 30%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #d61c1c 15%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%);
+    background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%,
+        10% 10%, 18% 18%;
+    background-position: 50% 120%;
+    animation: redtopBubbles 0.6s ease;
+}
+
+.book-actions .delete-btn:hover::after,
+#delete-permanently:hover::after,
+.batch-delete-btn:hover::after,
+#delete-review:hover::after,
+#delete-book-reviews:hover::after {
+    bottom: -70%;
+    background-image: radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #d61c1c 15%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%),
+        radial-gradient(circle, #d61c1c 20%, transparent 20%);
+    background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
+    background-position: 50% 0%;
+    animation: redbottomBubbles 0.6s ease;
+}
+
+/* 蓝色按钮 */
+.book-actions .record-btn:hover:before,
+#move-to-library:hover:before,
+#edit-review:hover:before {
+    top: -70%;
+    background-image: radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, transparent 20%, #1340bd 20%, transparent 30%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #1340bd 15%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%);
+    background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%,
+        10% 10%, 18% 18%;
+    background-position: 50% 120%;
+    animation: bluetopBubbles 0.6s ease;
+}
+
+.book-actions .record-btn:hover::after,
+#move-to-library:hover::after,
+#edit-review:hover::after {
+    bottom: -70%;
+    background-image: radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, #1340bd 15%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%),
+        radial-gradient(circle, #1340bd 20%, transparent 20%);
+    background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
+    background-position: 50% 0%;
+    animation: bluebottomBubbles 0.6s ease;
+}
+
+
+
+/* 动画定义 */
+@keyframes redtopBubbles {
+    0% {
+        background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%,
+            40% 90%, 55% 90%, 70% 90%;
+    }
+
+    50% {
+        background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%,
+            50% 50%, 65% 20%, 90% 30%;
+    }
+
+    100% {
+        background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%,
+            50% 40%, 65% 10%, 90% 20%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+@keyframes redbottomBubbles {
+    0% {
+        background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%,
+            70% -10%, 70% 0%;
+    }
+
+    50% {
+        background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%,
+            105% 0%;
+    }
+
+    100% {
+        background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%,
+            110% 10%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+@keyframes bluetopBubbles {
+    0% {
+        background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%,
+            40% 90%, 55% 90%, 70% 90%;
+    }
+
+    50% {
+        background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%,
+            50% 50%, 65% 20%, 90% 30%;
+    }
+
+    100% {
+        background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%,
+            50% 40%, 65% 10%, 90% 20%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+@keyframes bluebottomBubbles {
+    0% {
+        background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%,
+            70% -10%, 70% 0%;
+    }
+
+    50% {
+        background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%,
+            105% 0%;
+    }
+
+    100% {
+        background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%,
+            110% 10%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+@keyframes graytopBubbles {
+    0% {
+        background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%,
+            40% 90%, 55% 90%, 70% 90%;
+    }
+
+    50% {
+        background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%,
+            50% 50%, 65% 20%, 90% 30%;
+    }
+
+    100% {
+        background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%,
+            50% 40%, 65% 10%, 90% 20%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+@keyframes graybottomBubbles {
+    0% {
+        background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%,
+            70% -10%, 70% 0%;
+    }
+
+    50% {
+        background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%,
+            105% 0%;
+    }
+
+    100% {
+        background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%,
+            110% 10%;
+        background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    }
+}
+
+body {
+    font-family: '汇文明朝体', Arial, sans-serif;
+    line-height: 1.6;
+    color: #3e3932;
+    background-color: #fff;
+}
+
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 2rem;
+}
+
+.logo-container {
+    flex: 1;
+    min-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-link {
+    display: inline-block;
+}
+
+.logo-img {
+    width: 60px;
+    height: auto;
+}
+
+.nature-quote {
+    font-family: '汇文明朝体', Arial, sans-serif;
+    position: relative;
+    z-index: 101;
+}
+
+/* 打字动画效果 */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+    50% {
+        border-color: transparent;
+    }
+}
+
+.animation {
+    font: bold 120% Consolas, Monaco, monospace;
+    border-right: 0.1em solid black;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+    max-width: 100%;
+    -webkit-animation: typing 10s steps(40, end), blink-caret 0.5s step-end infinite alternate;
+    animation: typing 10s steps(40, end), blink-caret 0.5s step-end infinite alternate;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    font-family: 'LingDongQiCheChunTang', '汇文明朝体', Arial, sans-serif;
+}
+
+nav ul li {
+    margin-left: 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #3e3932;
+    font-weight: bold;
+    transition: color 0.3s;
+    font-family: 'LingDongQiCheChunTang', '汇文明朝体', Arial, sans-serif;
+    font-size: 1.5rem;
+}
+
+nav ul li a:hover {
+    color: #1340bd;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    padding-bottom: 250px;
+    /* 为固定在底部的输入部分留出空间 */
+}
+
+section {
+    background-color: #ffffff;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    margin-bottom: 1.5rem;
+    color: #3e3932;
+    padding-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.featured-books,
+.all-books {
+    margin-bottom: 3rem;
+}
+
+#featured-books-container,
+#all-books-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.book-item {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+    position: relative;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+}
+
+.book-item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    font-family: 'RuYinZouZhangKai', Arial, sans-serif;
+    font-weight: normal;
+}
+
+.book-item:hover {
+    box-shadow: 0px 15px 20px rgba(19, 64, 189, 0.4);
+    transform: translateY(-7px);
+}
+
+.book-item:active {
+    transform: translateY(-1px);
+}
+
+.book-times {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+    text-align: right;
+    opacity: 0.8;
+}
+
+.book-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.book-actions button {
+    padding: 0.3rem 0.6rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.book-actions .record-btn {
+    background-color: #1340bd;
+    color: #fdf3f3;
+}
+
+.book-item .book-dot {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 10px;
+    height: 10px;
+    background-color: #1340bd;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.random-recommendation {
+    text-align: center;
+    padding: 3rem;
+    background-image: url('2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.random-recommendation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 0;
+}
+
+.random-recommendation>* {
+    position: relative;
+    z-index: 1;
+}
+
+#random-btn {
+    background-color: #1340bd;
+    color: #fdf3f3;
+    border: none;
+    padding: 1.56em 3.6em;
+    font-size: 14.4px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+    border-radius: 54px;
+    box-shadow: 0px 9.6px 18px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+    outline: none;
+    margin-bottom: 2rem;
+}
+
+#random-btn:hover {
+    background-color: #1340bd;
+    box-shadow: 0px 18px 24px rgba(19, 64, 189, 0.4);
+    color: #fdf3f3;
+    transform: translateY(-8.4px);
+}
+
+#random-btn:active {
+    transform: translateY(-1.2px);
+}
+
+#recommended-book {
+    background-color: #f9f9f9;
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+    max-width: 400px;
+    margin: 0 auto;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+}
+
+#recommended-book h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#recommended-book:hover {
+    box-shadow: 0px 15px 20px rgba(19, 64, 189, 0.4);
+    transform: translateY(-7px);
+}
+
+#recommended-book:active {
+    transform: translateY(-1px);
+}
+
+.history-recommendation {
+    text-align: center;
+    padding: 3rem;
+    background-image: url('3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.history-recommendation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 0;
+}
+
+.history-recommendation>* {
+    position: relative;
+    z-index: 1;
+}
+
+.history-recommendation h2 {
+    margin-bottom: 2rem;
+    color: #3e3932;
+}
+
+.card {
+    display: flex;
+    gap: 10px;
+    padding: 1rem;
+    margin: 0 auto 2rem;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.card p {
+    height: 220px;
+    flex: 1;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all .5s;
+    background: #f9f9f9;
+    border: 1px solid #3e3932;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 30px;
+}
+
+#recommended-book {
+    display: none;
+}
+
+#recommended-book:has(*) {
+    display: block;
+}
+
+.card p:hover {
+    flex: 3;
+}
+
+.card p span {
+    min-width: 10em;
+    padding: .5em;
+    text-align: center;
+    transform: rotate(-90deg);
+    transition: all .5s;
+    text-transform: uppercase;
+    color: #3e3932;
+    letter-spacing: .1em;
+    font-size: 1.2rem;
+}
+
+.card p:hover span {
+    transform: rotate(0);
+    font-size: 1.4rem;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#delete-permanently {
+    background-color: #d61c1c;
+    color: #fdf3f3;
+}
+
+.modal-form {
+    margin: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.date-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#move-to-library,
+#edit-review {
+    background-color: #f9f9f9;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.review-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.review-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.view-mode {
+    position: relative;
+}
+
+.view-mode button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.view-mode button.active {
+    background-color: #1340bd;
+    color: #fdf3f3;
+    border-color: #1340bd;
+}
+
+.calendar-container,
+.book-search-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 5px;
+    z-index: 100;
+    display: none;
+}
+
+.book-search-box {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    width: 220px;
+    padding: 8px;
+}
+
+.search-header {
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.search-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.search-body {
+    margin-bottom: 8px;
+}
+
+.search-body input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.book-search-results {
+    margin-top: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.book-search-results div {
+    padding: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.book-search-results div:hover {
+    background-color: #f0f0f0;
+}
+
+.search-footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.confirm-book {
+    position: relative;
+    cursor: pointer;
+}
+
+.calendar {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    width: 220px;
+    padding: 8px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 3px;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    margin-bottom: 8px;
+}
+
+.weekdays div {
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: #666;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.calendar-day:hover {
+    background-color: #f0f0f0;
+}
+
+.calendar-day.selected {
+    background-color: #1340bd;
+    color: #fff;
+}
+
+.calendar-footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.confirm-date {
+    position: relative;
+    cursor: pointer;
+}
+
+.confirm-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #1340bd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 10px;
+}
+
+.batch-delete-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgb(20, 20, 20);
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.164);
+    cursor: pointer;
+    transition-duration: .3s;
+    overflow: hidden;
+    position: relative;
+    background-image: none;
+    color: white;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+}
+
+.svgIcon {
+    width: 10px;
+    transition-duration: .3s;
+}
+
+.svgIcon path {
+    fill: white;
+}
+
+.batch-delete-btn:hover .svgIcon {
+    width: 36px;
+    transition-duration: .3s;
+    transform: translateY(60%);
+    z-index: 0;
+}
+
+.batch-delete-btn::before {
+    position: absolute;
+    top: -15px;
+    content: "Delete";
+    color: white;
+    transition-duration: .3s;
+    font-size: 2px;
+}
+
+.batch-delete-btn:hover {
+    width: 86px;
+    border-radius: 29px;
+    transition-duration: .3s;
+    background-color: #d61c1c;
+    align-items: center;
+}
+
+.batch-delete-btn:hover::before {
+    font-size: 12px;
+    opacity: 1;
+    transform: translateY(0);
+    transition-duration: .3s;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.batch-delete-btn:active {
+    transform: translateY(-1px);
+}
+
+.batch-delete-btn.active {
+    width: 86px;
+    border-radius: 29px;
+    transition-duration: .3s;
+    background-color: #d61c1c;
+    align-items: center;
+}
+
+.batch-delete-btn.active::before {
+    font-size: 12px;
+    opacity: 1;
+    transform: translateY(0);
+    transition-duration: .3s;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.review-item {
+    position: relative;
+    transition: all 0.3s ease 0s;
+    cursor: pointer;
+}
+
+.review-item:hover {
+    box-shadow: 0px 15px 20px rgba(19, 64, 189, 0.4);
+    transform: translateY(-7px);
+}
+
+.review-item:active {
+    transform: translateY(-1px);
+}
+
+.review-checkbox {
+    position: absolute;
+    bottom: 1rem;
+    right: 3rem;
+    transform: translateX(-50%);
+}
+
+.batch-mode .review-item {
+    padding-right: 4rem;
+}
+
+.review-input-section {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: white;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 0.5rem;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.review-input {
+    background-color: white;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    width: 100%;
+    margin: 0;
+    position: relative;
+    min-height: 140px;
+}
+
+.input-container {
+    margin-bottom: 1rem;
+}
+
+.combined-input {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    width: 100%;
+    gap: 1rem;
+}
+
+.book-search {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    position: relative;
+    min-width: 100px;
+    order: 2;
+}
+
+#review-text {
+    flex: 1;
+    min-height: 60px;
+    max-height: 100px;
+    margin-left: 0;
+    padding-left: 1rem;
+    border: none;
+    border-radius: 0;
+    background-color: white;
+    outline: none;
+    order: 1;
+}
+
+.review-input {
+    background-color: white;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    width: 100%;
+    margin: 0;
+    position: relative;
+    min-height: 140px;
+}
+
+#review-text:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.submit-container {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+}
+
+.star-button {
+    position: relative;
+    width: 80px;
+    height: 28px;
+    background: linear-gradient(90deg, #1340bd, #f441a5, #ffeb3b, #1340bd);
+    background-size: 300%;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.star-button:hover {
+    animation: starAni 2s linear infinite;
+    border: none;
+    transform: scale(1.3);
+}
+
+@keyframes starAni {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 400%;
+    }
+}
+
+.star-button:before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    z-index: -1;
+    background: linear-gradient(90deg, #1340bd, #f441a5, #ffeb3b, #1340bd);
+    background-size: 400%;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    transition: 1s;
+}
+
+.star-button:hover::before {
+    filter: blur(15px);
+    animation: starAni 3s linear infinite;
+}
+
+.star-button:active {
+    background: linear-gradient(32deg, #1340bd, #f441a5, #ffeb3b, #1340bd);
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .review-input {
+        padding: 1rem;
+        min-height: 220px;
+    }
+
+    .book-search {
+        max-width: 100%;
+    }
+
+    .submit-container {
+        position: static;
+        margin-top: 1rem;
+        text-align: right;
+    }
+
+    .star-button {
+        width: 50px;
+        height: 17px;
+    }
+}
+
+.review-input h3 {
+    margin-bottom: 1rem;
+}
+
+.book-search {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+#book-search {
+    width: auto;
+    min-width: 100px;
+    padding: 0.8rem 0;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    border-radius: 0;
+    background-color: transparent;
+    outline: none;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: visible;
+    text-align: center;
+}
+
+#book-search:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.search-results.show {
+    display: block;
+}
+
+.search-results div {
+    padding: 0.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.search-results div:hover {
+    background-color: #f5f5f5;
+}
+
+.search-results div.selected {
+    background-color: #e3f2fd;
+}
+
+#review-text {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    min-height: 100px;
+}
+
+#submit-review {
+    background-color: #1340bd;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.review-item {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    position: relative;
+    border: 1px solid #f0f0f0;
+    border-left: 4px solid #1340bd;
+    overflow: hidden;
+}
+
+.review-item .review-time {
+    font-size: 0.8rem;
+    color: #999;
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+}
+
+.review-item .review-dot {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 10px;
+    height: 10px;
+    background-color: #1340bd;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.book-review-container,
+.date-review-container {
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.book-review-container h3,
+.date-review-container h3 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.book-review-container .book-dot {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 10px;
+    height: 10px;
+    background-color: #1340bd;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.image-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.image-wrapper {
+    position: relative;
+    text-align: center;
+}
+
+.image-wrapper img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.image-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        margin-top: 1rem;
+    }
+
+    nav ul li {
+        margin-left: 0;
+        margin-right: 1rem;
+    }
+
+    #featured-books-container,
+    #all-books-container {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .review-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .view-mode {
+        margin-top: 1rem;
+    }
+}
