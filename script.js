@@ -9,6 +9,57 @@ let currentBookId = null;
 let isBatchMode = false;
 let selectedReviews = [];
 
+// 书籍数据（直接从book.txt复制）
+const bookData = [
+    '我的天才女友', '陨潮', '蜜汁樱桃', '重返十六岁', '桃子有喜',
+    '1844年经济学哲学手稿', '门罗作品集', '爱的饥渴', '爱丽尔', '爱情和其他魔鬼',
+    '安琪拉的灰烬2', '安琪拉的灰烬', '暗影中的人', '把爱情泡茶喝了吧', '白痴',
+    '白鲸', '保守的人', '背叛', '被淹没和被拯救的', '彼得大帝传',
+    '冰与火之歌', '博尔赫斯短片小说集', '不属于我们的世纪', '猜火车', '草莓、极光与火焰',
+    '查泰莱夫人的情人', '产权与制度变迁', '肠子', '赤目四十八瀑布殉情未遂', '炽焰燃烧',
+    '宠儿', '宠物公墓', '出没风波里', '春梦之结', '春琴抄',
+    '春枝秋雨', '雌犬', '此生，你我皆短暫燦爛', '存在与时间', '错爱豪门：清纯前妻拒复婚',
+    '大地上我们转瞬即逝的绚烂', '大地之上', '当我们不再理解世界', '德米安', '地粮',
+    '邓小平时代', '第二性 合卷本', '第六病室', '第三十街的两匹斑马', '顶流夫妇有点甜',
+    '动机', '豆子芝麻茶', '读书方法探寻', '恶女的告白', '鳄鱼街',
+    '鳄鱼手记', '恩惠', '二手时间', '焚舟纪', '丰饶之海',
+    '丰乳肥臀', '疯癫亚当', '浮士德', '富兰克林自传', '高岭之花堕落禁裔',
+    '告白', '格列佛游记', '共产党宣言', '共产主义ABC', '古典时代疯狂史',
+    '国家的囚徒', '哈利·波特', '好骨头', '护身符', '幻想的瘟疫',
+    '荒凉山庄', '黄铜判决', '基督山伯爵', '极品双胞胎姐妹花', '饺子',
+    '结婚十年', '解剖课', '金瓶梅', '九号梦', '橘子不是唯一的水果',
+    '爵士乐', '军装下的绕指柔', '克苏鲁神话', '客乡', '空荡荡的家 ',
+    '跨界演员', '攻略po文男主反给干', '喇吟唱的地方', '老派少女购物路线', '雷雨',
+    '李贺', '李贺诗集', '两A相逢必有一O', '猎物', '六个寻找剧作家的角色 ',
+    '鲁滨逊漂流记', '鲁尔福三部曲', '鲁迅文学全集', '城市与狗', '公羊的节日',
+    '酒吧长谈', '绿房子', '罗西与苹果酒', '每一句话语都坐着别的眼睛', '美国牧歌',
+    '美好的事物无法久存', '蒙马特遗书', '面纱', '新名字的故事', '离开的，留下的',
+    '失踪的孩子', '娜嘉', '娜斯佳的眼泪', '南方高速', '你的夏天还好吗？',
+    '涅朵琦卡', '纽约客', '女裁缝与风', '诺斯替宗教异乡神的信息与基督教的开端', '佩德罗·巴拉莫',
+    '漂亮美人被高岭之花狠狠肉', '妻妾成群', '奇婚记', '乔瓦尼的房间', '青春',
+    '清洁女工手册', '全球高考', '燃烧的原野', '人啊，人!', '人的权利',
+    '人间食粮', '人生大事，真管用的还是哲学', '人性的污秽', '忍冬 ', '塞林格',
+    '禁色', '桑青与桃红', '色狼道士的掠美人生', '沙之书', '砂女',
+    '莎菲女士的日记', '少年维特的烦恼', '蛇结', '深情可抵岁月长 ', '神曲',
+    '神谕女士', '猫眼', '荒野女士', '石床垫圣路易', '失明症漫记',
+    '十日谈', '杰斐逊自传', '树犹如此', '他很撩很宠', '她来自马里乌波尔',
+    '她们的眼泪', '她弥留之际', '台湾人三部曲', '苔丝', '堂吉诃德',
+    '逃避统治的艺术', '逃离', '天空之蓝', '天使望故乡', '蛙',
+    '瓦尔登湖', '唯有孤恒常如新', '伪装成独白的爱情', '文学少女 1', '我本芬芳',
+    '我该走了吗', '我要快乐，不必正常', '五号屠场', '西西弗神话', '西绪福斯神话',
+    '追逐阳光之岛', '桃金娘森林宝藏', '众神的花园', '夏伊洛公园', '现代性的后果',
+    '陷入我们的热恋', '献给阿尔吉侬的花束', '象棋的故事', '小径分岔的花园', '啸風山莊',
+    '性经验史', '旋风', '厌女', '遥远的救世主', '夜的命名术',
+    '夜晚的潜水艇', '伊莎贝尔', '以你为名的夏天', '淫妻罗曼史', '隐谷路',
+    '尤利西斯', '游戏的终结', '有花生的寻常一天', '鱼没有脚', '羽蛇',
+    '雨季不再来', '玉米人', '欲望教授', '源氏物语', '远山淡影',
+    '约翰尼·派尼克与梦经', '再见,埃琳娜', '在轮下', '赠我予白', '张爱玲大全集',
+    '长安的荔枝', '整日午夜', '政治的人生', '置身事内', '钟形罩',
+    '烛爆', '抓落叶', '追风筝的人', '追忆似水年华', '资本论',
+    '走在蓝色的田野上', '最后假期', '最后之人', '最蓝的眼睛', '罪与罚',
+    'Beta重生之后', '历史的天使'
+];
+
 // 初始化
 function init() {
     loadBooks();
@@ -25,60 +76,61 @@ function init() {
     setupTimeEditModal();
 }
 
-// 从book.txt加载书籍
+// 从bookData加载书籍
 function loadBooks() {
-    fetch('book.txt')
-        .then(response => response.text())
-        .then(text => {
-            const lines = text.split('\n');
-            books = lines.filter(line => line.trim()).map((line, index) => {
-                return { id: index + 1, title: line.trim(), startDate: null, endDate: null };
-            });
-            // 从本地存储加载书籍时间数据
-            const storedBookTimes = localStorage.getItem('bookTimes');
-            if (storedBookTimes) {
-                const bookTimes = JSON.parse(storedBookTimes);
-                books.forEach(book => {
-                    const bookTime = bookTimes.find(bt => bt.id === book.id);
-                    if (bookTime) {
-                        book.startDate = bookTime.startDate;
-                        book.endDate = bookTime.endDate;
-                    }
-                });
-            }
-            // 从本地存储加载特色书籍
-            const storedFeatured = localStorage.getItem('featuredBooks');
-            if (storedFeatured) {
-                let storedBooks = JSON.parse(storedFeatured);
-                // 验证特色书籍的有效性（确保书籍存在于当前书籍列表中）
-                featuredBooks = storedBooks.filter(storedBook =>
-                    books.some(book => book.id === storedBook.id && book.title === storedBook.title)
-                );
-                // 如果特色书籍有变化，重新保存
-                if (featuredBooks.length !== storedBooks.length) {
-                    saveFeaturedBooks();
-                }
-            }
-            // 从本地存储加载已删除书籍
-            const deletedBooks = localStorage.getItem('deletedBooks');
-            if (deletedBooks) {
-                const deletedIds = JSON.parse(deletedBooks);
-                books = books.filter(book => !deletedIds.includes(book.id));
-            }
-            // 重新渲染
-            if (window.location.pathname.includes('index.html') || window.location.pathname === '/') {
-                renderFeaturedBooks();
-                renderAllBooks();
-            } else if (window.location.pathname.includes('review.html')) {
-                // 确保评论在书籍加载后渲染
-                renderReviews();
-                // 确保评论操作事件被绑定
-                setTimeout(setupReviewActions, 100);
-            } else if (window.location.pathname.includes('random.html')) {
-                // 确保历史推荐在书籍加载后渲染
-                renderHistoryRecommendations();
+    // 直接从bookData数组创建书籍对象
+    books = bookData.map((title, index) => {
+        return { id: index + 1, title: title.trim(), startDate: null, endDate: null };
+    });
+    processBookData();
+}
+
+// 处理书籍数据
+function processBookData() {
+    // 从本地存储加载书籍时间数据
+    const storedBookTimes = localStorage.getItem('bookTimes');
+    if (storedBookTimes) {
+        const bookTimes = JSON.parse(storedBookTimes);
+        books.forEach(book => {
+            const bookTime = bookTimes.find(bt => bt.id === book.id);
+            if (bookTime) {
+                book.startDate = bookTime.startDate;
+                book.endDate = bookTime.endDate;
             }
         });
+    }
+    // 从本地存储加载特色书籍
+    const storedFeatured = localStorage.getItem('featuredBooks');
+    if (storedFeatured) {
+        let storedBooks = JSON.parse(storedFeatured);
+        // 验证特色书籍的有效性（确保书籍存在于当前书籍列表中）
+        featuredBooks = storedBooks.filter(storedBook =>
+            books.some(book => book.id === storedBook.id && book.title === storedBook.title)
+        );
+        // 如果特色书籍有变化，重新保存
+        if (featuredBooks.length !== storedBooks.length) {
+            saveFeaturedBooks();
+        }
+    }
+    // 从本地存储加载已删除书籍
+    const deletedBooks = localStorage.getItem('deletedBooks');
+    if (deletedBooks) {
+        const deletedIds = JSON.parse(deletedBooks);
+        books = books.filter(book => !deletedIds.includes(book.id));
+    }
+    // 重新渲染
+    if (window.location.pathname.includes('index.html') || window.location.pathname === '/') {
+        renderFeaturedBooks();
+        renderAllBooks();
+    } else if (window.location.pathname.includes('review.html')) {
+        // 确保评论在书籍加载后渲染
+        renderReviews();
+        // 确保评论操作事件被绑定
+        setTimeout(setupReviewActions, 100);
+    } else if (window.location.pathname.includes('random.html')) {
+        // 确保历史推荐在书籍加载后渲染
+        renderHistoryRecommendations();
+    }
 }
 
 // 保存书籍时间数据
@@ -1099,8 +1151,6 @@ function enterEditMode(reviewElement) {
     // 替换p元素为textarea
     reviewTextElement.replaceWith(textarea);
 
-
-
     // 自动聚焦到textarea
     textarea.focus();
 
@@ -1138,231 +1188,11 @@ function saveEdit(reviewElement, newText) {
 
 // 取消编辑
 function cancelEdit(reviewElement) {
+    // 获取原始评论内容
+    const originalText = reviewElement.dataset.originalText;
+
     // 重新渲染评论
     renderReviews();
-}
-
-// 设置模态框
-function setupModals() {
-    // 删除模态框
-    const deleteModal = document.getElementById('delete-modal');
-    const closeDeleteModal = document.querySelector('#delete-modal .close');
-    const removeFromFeatured = document.getElementById('remove-from-featured');
-    const clearStartTime = document.getElementById('clear-start-time');
-    const deleteAll = document.getElementById('delete-all');
-
-    if (deleteModal) {
-        closeDeleteModal.addEventListener('click', () => {
-            deleteModal.style.display = 'none';
-            currentDeleteBook = null;
-        });
-
-        // 删除推荐书籍
-        if (removeFromFeatured) {
-            removeFromFeatured.addEventListener('click', () => {
-                if (currentDeleteBook) {
-                    // 从特色书籍中移除
-                    featuredBooks = featuredBooks.filter(book => book.id !== currentDeleteBook);
-                    saveFeaturedBooks();
-                    renderFeaturedBooks();
-                    renderAllBooks();
-                    deleteModal.style.display = 'none';
-                    currentDeleteBook = null;
-                }
-            });
-        }
-
-        // 删除开始时间
-        if (clearStartTime) {
-            clearStartTime.addEventListener('click', () => {
-                if (currentDeleteBook) {
-                    // 找到对应的书籍
-                    const book = books.find(b => b.id === currentDeleteBook);
-                    if (book) {
-                        // 清除开始时间
-                        book.startDate = null;
-                        saveBookTimes();
-                        renderAllBooks();
-                    }
-                    deleteModal.style.display = 'none';
-                    currentDeleteBook = null;
-                }
-            });
-        }
-
-        // 全部删除
-        if (deleteAll) {
-            deleteAll.addEventListener('click', () => {
-                if (currentDeleteBook) {
-                    // 从特色书籍中移除
-                    featuredBooks = featuredBooks.filter(book => book.id !== currentDeleteBook);
-                    // 找到对应的书籍
-                    const book = books.find(b => b.id === currentDeleteBook);
-                    if (book) {
-                        // 清除开始时间和结束时间
-                        book.startDate = null;
-                        book.endDate = null;
-                        saveBookTimes();
-                    }
-                    saveFeaturedBooks();
-                    renderFeaturedBooks();
-                    renderAllBooks();
-                    deleteModal.style.display = 'none';
-                    currentDeleteBook = null;
-                }
-            });
-        }
-    }
-
-    // 评论模态框
-    const reviewModal = document.getElementById('review-modal');
-    const closeReviewModal = document.querySelector('#review-modal .close');
-    const editReview = document.getElementById('edit-review');
-    const deleteReview = document.getElementById('delete-review');
-
-    if (reviewModal) {
-        closeReviewModal.addEventListener('click', () => {
-            reviewModal.style.display = 'none';
-            currentReviewId = null;
-        });
-
-        editReview.addEventListener('click', () => {
-            if (currentReviewId) {
-                const review = reviews.find(r => r.id === currentReviewId);
-                if (review) {
-                    // 打开修改评论模态框
-                    const editModal = document.getElementById('edit-review-modal');
-                    const editTextarea = document.getElementById('edit-review-text');
-                    editTextarea.value = review.text;
-                    editModal.style.display = 'block';
-                }
-                reviewModal.style.display = 'none';
-            }
-        });
-
-        deleteReview.addEventListener('click', () => {
-            if (currentReviewId) {
-                reviews = reviews.filter(r => r.id !== currentReviewId);
-                saveReviews();
-                renderReviews();
-                reviewModal.style.display = 'none';
-                currentReviewId = null;
-            }
-        });
-    }
-
-    // 书籍模态框
-    const bookModal = document.getElementById('book-modal');
-    const closeBookModal = document.querySelector('#book-modal .close');
-    const deleteBookReviews = document.getElementById('delete-book-reviews');
-    const addBookReview = document.getElementById('add-book-review');
-
-    if (bookModal) {
-        closeBookModal.addEventListener('click', () => {
-            bookModal.style.display = 'none';
-            currentBookId = null;
-        });
-
-        deleteBookReviews.addEventListener('click', () => {
-            if (currentBookId) {
-                reviews = reviews.filter(r => r.bookId !== currentBookId);
-                saveReviews();
-                renderReviews();
-                bookModal.style.display = 'none';
-                currentBookId = null;
-            }
-        });
-
-        addBookReview.addEventListener('click', () => {
-            if (currentBookId) {
-                // 找到当前书籍
-                const book = books.find(b => b.id === currentBookId);
-                if (book) {
-                    // 自动填充书籍搜索框
-                    const bookSearch = document.getElementById('book-search');
-                    if (bookSearch) {
-                        bookSearch.value = book.title;
-                        selectedBookId = book.id;
-                    }
-                }
-                bookModal.style.display = 'none';
-                currentBookId = null;
-            }
-        });
-    }
-
-    // 修改评论模态框
-    const editReviewModal = document.getElementById('edit-review-modal');
-    const closeEditReviewModal = document.querySelector('#edit-review-modal .close');
-    const saveReview = document.getElementById('save-review');
-    const cancelEdit = document.getElementById('cancel-edit');
-
-    if (editReviewModal) {
-        closeEditReviewModal.addEventListener('click', () => {
-            editReviewModal.style.display = 'none';
-        });
-
-        cancelEdit.addEventListener('click', () => {
-            editReviewModal.style.display = 'none';
-        });
-
-        saveReview.addEventListener('click', () => {
-            if (currentReviewId) {
-                const newText = document.getElementById('edit-review-text').value.trim();
-                if (newText) {
-                    const review = reviews.find(r => r.id === currentReviewId);
-                    if (review) {
-                        review.text = newText;
-                        saveReviews();
-                        renderReviews();
-                    }
-                }
-                editReviewModal.style.display = 'none';
-                currentReviewId = null;
-            }
-        });
-
-        // 点击模态框外部关闭
-        window.addEventListener('click', (e) => {
-            if (editReviewModal && e.target === editReviewModal) {
-                editReviewModal.style.display = 'none';
-                currentReviewId = null;
-            }
-        });
-    }
-
-    // 点击模态框外部关闭
-    window.addEventListener('click', (e) => {
-        if (deleteModal && e.target === deleteModal) {
-            deleteModal.style.display = 'none';
-            currentDeleteBook = null;
-        }
-        if (reviewModal && e.target === reviewModal) {
-            reviewModal.style.display = 'none';
-            currentReviewId = null;
-        }
-        if (bookModal && e.target === bookModal) {
-            bookModal.style.display = 'none';
-            currentBookId = null;
-        }
-    });
-}
-
-// 打开删除模态框
-function openDeleteModal(bookId) {
-    const deleteModal = document.getElementById('delete-modal');
-    if (deleteModal) {
-        currentDeleteBook = bookId;
-        deleteModal.style.display = 'block';
-    }
-}
-
-// 打开评论模态框
-function openReviewModal() {
-    const reviewModal = document.getElementById('review-modal');
-    if (reviewModal) {
-        reviewModal.style.display = 'block';
-    }
 }
 
 // 打开书籍模态框
@@ -1374,48 +1204,93 @@ function openBookModal() {
 }
 
 // 打开评论删除模态框
-let commentToDelete = null;
 function openCommentDeleteModal(reviewId) {
     const commentDeleteModal = document.getElementById('comment-delete-modal');
-    if (!commentDeleteModal) return;
-
-    commentToDelete = reviewId;
-    commentDeleteModal.style.display = 'block';
+    if (commentDeleteModal) {
+        currentReviewId = reviewId;
+        commentDeleteModal.style.display = 'block';
+    }
 }
 
-// 设置评论删除模态框
-function setupCommentDeleteModal() {
+// 关闭所有模态框
+function closeModals() {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        modal.style.display = 'none';
+    });
+}
+
+// 设置模态框
+function setupModals() {
+    // 关闭按钮事件
+    const closeButtons = document.querySelectorAll('.modal .close');
+    closeButtons.forEach(button => {
+        button.addEventListener('click', closeModals);
+    });
+
+    // 点击模态框外部关闭
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+            closeModals();
+        }
+    });
+
+    // 确认删除推荐书籍
+    const deleteModal = document.getElementById('delete-modal');
+    if (deleteModal) {
+        const deleteBtn = deleteModal.querySelector('.delete-btn');
+        const cancelBtn = deleteModal.querySelector('.cancel-btn');
+
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function () {
+                if (currentDeleteBook) {
+                    // 从特色书籍中删除
+                    featuredBooks = featuredBooks.filter(book => book.id !== currentDeleteBook);
+                    saveFeaturedBooks();
+                    renderFeaturedBooks();
+                    renderAllBooks();
+                    closeModals();
+                }
+            });
+        }
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 确认删除评论
     const commentDeleteModal = document.getElementById('comment-delete-modal');
-    const closeCommentDeleteModal = document.querySelector('#comment-delete-modal .close');
-    const confirmCommentDelete = document.getElementById('confirm-comment-delete');
+    if (commentDeleteModal) {
+        const deleteBtn = commentDeleteModal.querySelector('.delete-btn');
+        const cancelBtn = commentDeleteModal.querySelector('.cancel-btn');
 
-    if (commentDeleteModal && closeCommentDeleteModal && confirmCommentDelete) {
-        // 关闭模态框
-        closeCommentDeleteModal.addEventListener('click', () => {
-            commentDeleteModal.style.display = 'none';
-            commentToDelete = null;
-        });
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function () {
+                if (currentReviewId) {
+                    // 从评论中删除
+                    reviews = reviews.filter(review => review.id !== currentReviewId);
+                    saveReviews();
+                    renderReviews();
+                    closeModals();
+                }
+            });
+        }
 
-        // 确认删除
-        confirmCommentDelete.addEventListener('click', () => {
-            if (commentToDelete) {
-                reviews = reviews.filter(review => review.id !== commentToDelete);
-                saveReviews();
-                renderReviews();
-                commentDeleteModal.style.display = 'none';
-                commentToDelete = null;
-            }
-        });
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', closeModals);
+        }
+    }
+}
 
-        // 点击模态框外部关闭
-        window.addEventListener('click', (e) => {
-            if (e.target === commentDeleteModal) {
-                commentDeleteModal.style.display = 'none';
-                commentToDelete = null;
-            }
-        });
+// 打开删除模态框
+function openDeleteModal(bookId) {
+    currentDeleteBook = bookId;
+    const deleteModal = document.getElementById('delete-modal');
+    if (deleteModal) {
+        deleteModal.style.display = 'block';
     }
 }
 
 // 页面加载完成后初始化
-window.addEventListener('DOMContentLoaded', init);
+window.onload = init;
