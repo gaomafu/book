@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body id="top">
   <header>
     <nav>
       <div class="logo-container">
-        <a href="index.html" class="logo-link">
+        <a href="#top" class="logo-link">
           <img src="1.jpg" alt="Logo" class="logo-img">
         </a>
         <div class="nature-quote animation">大自然既能适应我们的长处，也能适应我们的弱点。</div>
@@ -69,6 +69,40 @@
         <button id="save-time">保存</button>
         <button id="cancel-time">取消</button>
         <button id="clear-time" style="background-color: #999;">清除时间</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右键菜单 -->
+  <div id="context-menu" class="context-menu">
+    <button id="perm-delete">永久删除书籍</button>
+    <button id="time-to-review">时间转评论记录</button>
+    <button id="record-then-delete">记录后删除</button>
+  </div>
+
+  <!-- 删除警告弹窗 -->
+  <div id="delete-warning-modal" class="modal">
+    <div class="modal-content" style="border: 2px solid #d61c1c;">
+      <span class="close">&times;</span>
+      <h3 style="color: #d61c1c; font-size: 24px; font-weight: bold;">警告</h3>
+      <p style="margin: 20px 0;">此操作将永久删除书籍，删除后无法恢复。</p>
+      <div class="modal-buttons">
+        <button id="confirm-delete" style="background-color: #d61c1c; color: white;">确认删除</button>
+        <button id="cancel-delete" style="background-color: #1340bd; color: white;">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加书籍弹窗 -->
+  <div id="add-book-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>添加新书籍</h3>
+      <input type="text" id="new-book-title" placeholder="请输入书籍名称"
+        style="width: 100%; padding: 10px; margin: 20px 0; border: 1px solid #1340bd; border-radius: 4px;">
+      <div class="modal-buttons">
+        <button id="confirm-add-book" style="background-color: #1340bd; color: white;">确认添加</button>
+        <button id="cancel-add-book" style="background-color: #999; color: white;">取消</button>
       </div>
     </div>
   </div>

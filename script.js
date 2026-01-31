@@ -17,8 +17,8 @@ const bookData = [
     '白鲸', '保守的人', '背叛', '被淹没和被拯救的', '彼得大帝传',
     '冰与火之歌', '博尔赫斯短片小说集', '不属于我们的世纪', '猜火车', '草莓、极光与火焰',
     '查泰莱夫人的情人', '产权与制度变迁', '肠子', '赤目四十八瀑布殉情未遂', '炽焰燃烧',
-    '宠儿', '宠物公墓', '出没风波里', '春梦之结', '春琴抄',
-    '春枝秋雨', '雌犬', '此生，你我皆短暫燦爛', '存在与时间', '错爱豪门：清纯前妻拒复婚',
+    '宠儿', '宠物公墓', '出没风波里', '春梦之结', '春琴抄', '春枝秋雨',
+    '雌犬', '此生，你我皆短暫燦爛', '存在与时间', '错爱豪门：清纯前妻拒复婚',
     '大地上我们转瞬即逝的绚烂', '大地之上', '当我们不再理解世界', '德米安', '地粮',
     '邓小平时代', '第二性 合卷本', '第六病室', '第三十街的两匹斑马', '顶流夫妇有点甜',
     '动机', '豆子芝麻茶', '读书方法探寻', '恶女的告白', '鳄鱼街',
@@ -28,8 +28,8 @@ const bookData = [
     '国家的囚徒', '哈利·波特', '好骨头', '护身符', '幻想的瘟疫',
     '荒凉山庄', '黄铜判决', '基督山伯爵', '极品双胞胎姐妹花', '饺子',
     '结婚十年', '解剖课', '金瓶梅', '九号梦', '橘子不是唯一的水果',
-    '爵士乐', '军装下的绕指柔', '克苏鲁神话', '客乡', '空荡荡的家 ',
-    '跨界演员', '攻略po文男主反给干', '喇吟唱的地方', '老派少女购物路线', '雷雨',
+    '爵士乐', '军装下的绕指柔', '克苏鲁神话', '客乡', '空荡荡的家 ', '跨界演员',
+    '喇吟唱的地方', '老派少女购物路线', '雷雨', '攻略po文男主反给干',
     '李贺', '李贺诗集', '两A相逢必有一O', '猎物', '六个寻找剧作家的角色 ',
     '鲁滨逊漂流记', '鲁尔福三部曲', '鲁迅文学全集', '城市与狗', '公羊的节日',
     '酒吧长谈', '绿房子', '罗西与苹果酒', '每一句话语都坐着别的眼睛', '美国牧歌',
@@ -38,17 +38,17 @@ const bookData = [
     '涅朵琦卡', '纽约客', '女裁缝与风', '诺斯替宗教异乡神的信息与基督教的开端', '佩德罗·巴拉莫',
     '漂亮美人被高岭之花狠狠肉', '妻妾成群', '奇婚记', '乔瓦尼的房间', '青春',
     '清洁女工手册', '全球高考', '燃烧的原野', '人啊，人!', '人的权利',
-    '人间食粮', '人生大事，真管用的还是哲学', '人性的污秽', '忍冬 ', '塞林格',
-    '禁色', '桑青与桃红', '色狼道士的掠美人生', '沙之书', '砂女',
-    '莎菲女士的日记', '少年维特的烦恼', '蛇结', '深情可抵岁月长 ', '神曲',
+    '人间食粮', '人生大事，真管用的还是哲学', '人性的污秽', '忍冬', '塞林格',
+    '禁色', '桑青与桃红', '沙之书', '砂女', '色狼道士的掠美人生',
+    '莎菲女士的日记', '少年维特的烦恼', '蛇结', '深情可抵岁月长', '神曲',
     '神谕女士', '猫眼', '荒野女士', '石床垫圣路易', '失明症漫记',
     '十日谈', '杰斐逊自传', '树犹如此', '他很撩很宠', '她来自马里乌波尔',
     '她们的眼泪', '她弥留之际', '台湾人三部曲', '苔丝', '堂吉诃德',
     '逃避统治的艺术', '逃离', '天空之蓝', '天使望故乡', '蛙',
     '瓦尔登湖', '唯有孤恒常如新', '伪装成独白的爱情', '文学少女 1', '我本芬芳',
     '我该走了吗', '我要快乐，不必正常', '五号屠场', '西西弗神话', '西绪福斯神话',
-    '追逐阳光之岛', '桃金娘森林宝藏', '众神的花园', '夏伊洛公园', '现代性的后果',
-    '陷入我们的热恋', '献给阿尔吉侬的花束', '象棋的故事', '小径分岔的花园', '啸風山莊',
+    '追逐阳光之岛', '桃金娘森林宝藏', '众神的花园', '夏伊洛公园', '现代性的后果', '陷入我们的热恋',
+    '献给阿尔吉侬的花束', '象棋的故事', '小径分岔的花园', '啸風山莊',
     '性经验史', '旋风', '厌女', '遥远的救世主', '夜的命名术',
     '夜晚的潜水艇', '伊莎贝尔', '以你为名的夏天', '淫妻罗曼史', '隐谷路',
     '尤利西斯', '游戏的终结', '有花生的寻常一天', '鱼没有脚', '羽蛇',
@@ -56,8 +56,7 @@ const bookData = [
     '约翰尼·派尼克与梦经', '再见,埃琳娜', '在轮下', '赠我予白', '张爱玲大全集',
     '长安的荔枝', '整日午夜', '政治的人生', '置身事内', '钟形罩',
     '烛爆', '抓落叶', '追风筝的人', '追忆似水年华', '资本论',
-    '走在蓝色的田野上', '最后假期', '最后之人', '最蓝的眼睛', '罪与罚',
-    'Beta重生之后', '历史的天使'
+    '走在蓝色的田野上', '最后假期', '最后之人', '最蓝的眼睛', '罪与罚', 'Beta重生之后', '历史的天使'
 ];
 
 // 初始化
@@ -74,6 +73,8 @@ function init() {
     }
     setupModals();
     setupTimeEditModal();
+    // 为图片添加悬停提示
+    addImageTooltips();
 }
 
 // 从bookData加载书籍
@@ -82,6 +83,23 @@ function loadBooks() {
     books = bookData.map((title, index) => {
         return { id: index + 1, title: title.trim(), startDate: null, endDate: null };
     });
+
+    // 从本地存储加载新添加的书籍
+    const addedBooks = localStorage.getItem('addedBooks');
+    if (addedBooks) {
+        try {
+            const parsedAddedBooks = JSON.parse(addedBooks);
+            parsedAddedBooks.forEach(book => {
+                // 确保新书籍的ID不与现有书籍冲突
+                if (!books.some(b => b.id === book.id)) {
+                    books.push(book);
+                }
+            });
+        } catch (e) {
+            console.error('Failed to parse added books:', e);
+        }
+    }
+
     processBookData();
 }
 
@@ -132,6 +150,7 @@ function processBookData() {
         renderHistoryRecommendations();
     }
 }
+
 
 // 保存书籍时间数据
 function saveBookTimes() {
@@ -190,13 +209,63 @@ function renderFeaturedBooks() {
         bookElement.dataset.id = book.id;
         bookElement.innerHTML = `
             <h3>${book.title}</h3>
+            <div class="tooltip" style="position: absolute; top: 50%; left: -10px; transform: translate(-100%, -50%); background: rgba(255, 255, 255, 0.8); border: 1px solid black; color: gray; font-size: 12px; padding: 4px 8px; white-space: nowrap; display: none; z-index: 1000;">双击跳转，右键删除弹窗</div>
         `;
+
+        // 添加鼠标悬停事件
+        bookElement.addEventListener('mouseover', function (e) {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip) {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+                tooltip.style.display = 'block';
+            }
+        });
+
+        bookElement.addEventListener('mouseout', function () {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // 添加鼠标移动事件，使提示框跟随鼠标
+        bookElement.addEventListener('mousemove', function (e) {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip && tooltip.style.display === 'block') {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+            }
+        });
+
         container.appendChild(bookElement);
     });
 
     // 为特色书籍添加双击事件
     document.querySelectorAll('.featured-books .book-item').forEach(item => {
         item.addEventListener('dblclick', function () {
+            const bookId = parseInt(this.dataset.id);
+
+            // 跳转到全部书籍中对应书籍的位置
+            const allBooksContainer = document.getElementById('all-books-container');
+            if (allBooksContainer) {
+                const targetBook = allBooksContainer.querySelector(`.book-item[data-id="${bookId}"]`);
+                if (targetBook) {
+                    targetBook.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    // 高亮显示目标书籍
+                    targetBook.style.backgroundColor = '#e3f2fd';
+                    setTimeout(() => {
+                        targetBook.style.backgroundColor = '';
+                    }, 2000);
+                }
+            }
+        });
+
+        // 为特色书籍添加右键菜单事件
+        item.addEventListener('contextmenu', function (e) {
+            e.preventDefault(); // 阻止默认右键菜单
             const bookId = parseInt(this.dataset.id);
             openDeleteModal(bookId);
         });
@@ -216,6 +285,36 @@ function renderAllBooks() {
     if (!container) return;
 
     container.innerHTML = '';
+
+    // 添加添加书籍的纯色框
+    const addBookElement = document.createElement('div');
+    addBookElement.className = 'book-item';
+    addBookElement.style.backgroundColor = '#d8e0f4';
+    addBookElement.style.display = 'flex';
+    addBookElement.style.alignItems = 'center';
+    addBookElement.style.justifyContent = 'center';
+    addBookElement.style.minHeight = '100px';
+    addBookElement.style.border = '2px dashed #1340bd';
+    addBookElement.innerHTML = '<p style="color: #1340bd; font-style: italic;">双击添加新书籍</p>';
+
+    // 添加双击事件，用于添加新书籍
+    addBookElement.addEventListener('dblclick', function () {
+        // 显示添加书籍弹窗
+        const addBookModal = document.getElementById('add-book-modal');
+        if (addBookModal) {
+            addBookModal.style.display = 'block';
+            // 聚焦到输入框
+            const newBookTitleInput = document.getElementById('new-book-title');
+            if (newBookTitleInput) {
+                newBookTitleInput.value = '';
+                newBookTitleInput.focus();
+            }
+        }
+    });
+
+    container.appendChild(addBookElement);
+
+    // 渲染现有书籍
     books.forEach(book => {
         const bookElement = document.createElement('div');
         bookElement.className = 'book-item';
@@ -232,21 +331,44 @@ function renderAllBooks() {
         bookElement.innerHTML = `
             <h3>${book.title}</h3>
             ${timeDisplay ? `<div class="book-times" data-id="${book.id}">${timeDisplay}</div>` : ''}
+            <div class="tooltip" style="position: absolute; top: 50%; left: -10px; transform: translate(-100%, -50%); background: rgba(255, 255, 255, 0.8); border: 1px solid black; color: gray; font-size: 12px; padding: 4px 8px; white-space: nowrap; display: none; z-index: 1000;">双击设置时间，右键删除</div>
         `;
 
-        // 添加双击事件监听器，设置结束时间
+        // 添加鼠标悬停事件
+        bookElement.addEventListener('mouseover', function (e) {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip) {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+                tooltip.style.display = 'block';
+            }
+        });
+
+        bookElement.addEventListener('mouseout', function () {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // 添加鼠标移动事件，使提示框跟随鼠标
+        bookElement.addEventListener('mousemove', function (e) {
+            const tooltip = this.querySelector('.tooltip');
+            if (tooltip && tooltip.style.display === 'block') {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+            }
+        });
+
+        // 添加双击事件监听器，打开设置时间的界面
         bookElement.addEventListener('dblclick', function () {
             const bookId = parseInt(this.dataset.id);
             const book = books.find(b => b.id === bookId);
             if (book) {
-                // 设置结束时间为当前日期
-                const now = new Date();
-                book.endDate = now.toISOString();
-                saveBookTimes();
-                // 重新渲染全部书籍
-                renderAllBooks();
-                // 显示提示
-                alert(`已为《${book.title}》设置结束时间：${formatDate(book.endDate)}`);
+                // 打开设置时间的界面
+                editBookTimes(book);
             }
         });
 
@@ -266,6 +388,94 @@ function renderAllBooks() {
 
         container.appendChild(bookElement);
     });
+
+    // 为全部书籍添加右键菜单事件
+    document.querySelectorAll('.all-books .book-item').forEach(item => {
+        item.addEventListener('contextmenu', function (e) {
+            e.preventDefault(); // 阻止默认右键菜单
+            const bookId = parseInt(this.dataset.id);
+
+            // 显示自定义右键菜单
+            const contextMenu = document.getElementById('context-menu');
+            if (contextMenu) {
+                contextMenu.style.display = 'block';
+                contextMenu.style.left = e.clientX + 'px';
+                contextMenu.style.top = e.clientY + 'px';
+
+                // 存储当前书籍ID
+                contextMenu.dataset.bookId = bookId;
+            }
+        });
+    });
+
+    // 点击页面其他地方关闭右键菜单
+    document.addEventListener('click', function (e) {
+        const contextMenu = document.getElementById('context-menu');
+        if (contextMenu && !contextMenu.contains(e.target)) {
+            contextMenu.style.display = 'none';
+        }
+    });
+
+    // 为右键菜单按钮添加事件
+    const contextMenu = document.getElementById('context-menu');
+    if (contextMenu) {
+        // 永久删除书籍
+        const permDeleteBtn = document.getElementById('perm-delete');
+        if (permDeleteBtn) {
+            permDeleteBtn.addEventListener('click', function () {
+                const bookId = parseInt(contextMenu.dataset.bookId);
+                if (bookId) {
+                    // 显示删除警告弹窗
+                    openDeleteWarningModal(bookId, 'perm');
+                    // 关闭右键菜单
+                    contextMenu.style.display = 'none';
+                }
+            });
+        }
+
+        // 时间转评论记录
+        const timeToReviewBtn = document.getElementById('time-to-review');
+        if (timeToReviewBtn) {
+            timeToReviewBtn.addEventListener('click', function () {
+                const bookId = parseInt(contextMenu.dataset.bookId);
+                if (bookId) {
+                    const book = books.find(b => b.id === bookId);
+                    if (book && book.startDate) {
+                        // 创建评论记录
+                        const reviewText = `阅读时间：${formatDate(book.startDate)}${book.endDate ? ` - ${formatDate(book.endDate)}` : ''}`;
+                        const newReview = {
+                            id: Date.now(),
+                            bookId,
+                            text: reviewText,
+                            date: new Date().toISOString().split('T')[0]
+                        };
+                        reviews.push(newReview);
+                        saveReviews();
+                        // 显示提示
+                        alert(`已为《${book.title}》创建评论记录`);
+                        // 关闭右键菜单
+                        contextMenu.style.display = 'none';
+                    } else {
+                        alert('这本书没有开始时间，无法创建评论记录');
+                    }
+                }
+            });
+        }
+
+        // 记录后删除
+        const recordThenDeleteBtn = document.getElementById('record-then-delete');
+        if (recordThenDeleteBtn) {
+            recordThenDeleteBtn.addEventListener('click', function () {
+                const bookId = parseInt(contextMenu.dataset.bookId);
+                if (bookId) {
+                    // 显示删除警告弹窗
+                    openDeleteWarningModal(bookId, 'record');
+                    // 关闭右键菜单
+                    contextMenu.style.display = 'none';
+                }
+            });
+        }
+    }
 }
 
 // 全局变量，用于存储当前编辑的书籍
@@ -402,14 +612,121 @@ function renderHistoryRecommendations() {
     featuredBooks.forEach(book => {
         if (book && book.title) {
             const bookItem = document.createElement('p');
+            bookItem.style.position = 'relative';
             const bookTitle = document.createElement('span');
             bookTitle.textContent = book.title;
             bookItem.appendChild(bookTitle);
+            bookItem.dataset.bookId = book.id;
+            bookItem.dataset.bookTitle = book.title;
+
+            // 添加悬停提示
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.style.position = 'absolute';
+            tooltip.style.top = '50%';
+            tooltip.style.left = '-10px';
+            tooltip.style.transform = 'translate(-100%, -50%)';
+            tooltip.style.background = 'rgba(255, 255, 255, 0.8)';
+            tooltip.style.border = '1px solid black';
+            tooltip.style.color = 'gray';
+            tooltip.style.fontSize = '12px';
+            tooltip.style.padding = '4px 8px';
+            tooltip.style.whiteSpace = 'nowrap';
+            tooltip.style.display = 'none';
+            tooltip.style.zIndex = '1000';
+            tooltip.textContent = '右键跳转zlibrary';
+            bookItem.appendChild(tooltip);
+
+            // 添加鼠标悬停事件
+            bookItem.addEventListener('mouseover', function (e) {
+                const tooltip = this.querySelector('.tooltip');
+                if (tooltip) {
+                    // 调整提示框的位置到鼠标左侧
+                    tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                    tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+                    tooltip.style.display = 'block';
+                }
+            });
+
+            bookItem.addEventListener('mouseout', function () {
+                const tooltip = this.querySelector('.tooltip');
+                if (tooltip) {
+                    tooltip.style.display = 'none';
+                }
+            });
+
+            // 添加鼠标移动事件，使提示框跟随鼠标
+            bookItem.addEventListener('mousemove', function (e) {
+                const tooltip = this.querySelector('.tooltip');
+                if (tooltip && tooltip.style.display === 'block') {
+                    // 调整提示框的位置到鼠标左侧
+                    tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+                    tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+                }
+            });
+
+            // 添加右键菜单事件
+            bookItem.addEventListener('contextmenu', function (e) {
+                e.preventDefault(); // 阻止默认右键菜单
+                const bookTitle = this.dataset.bookTitle;
+
+                // 显示自定义右键菜单
+                const contextMenu = document.getElementById('context-menu');
+                if (contextMenu) {
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = e.clientX + 'px';
+                    contextMenu.style.top = e.clientY + 'px';
+
+                    // 存储当前书籍标题
+                    contextMenu.dataset.bookTitle = bookTitle;
+                }
+            });
+
             card.appendChild(bookItem);
         }
     });
 
     container.appendChild(card);
+
+    // 为右键菜单按钮添加事件
+    const contextMenu = document.getElementById('context-menu');
+    if (contextMenu) {
+        const zlibraryBtn = document.getElementById('zlibrary-btn');
+        if (zlibraryBtn) {
+            zlibraryBtn.addEventListener('click', function () {
+                const bookTitle = contextMenu.dataset.bookTitle;
+                if (bookTitle) {
+                    // 询问用户是否要跳转到Z-Library
+                    if (confirm('是否要跳转到Z-Library下载《' + bookTitle + '》？')) {
+                        // 复制书名
+                        navigator.clipboard.writeText(bookTitle).then(function () {
+                            console.log('Book title copied to clipboard: ' + bookTitle);
+                            // 打开Z-Library网站，并通过URL参数传递搜索关键词，尝试直接执行搜索操作
+                            const encodedTitle = encodeURIComponent(bookTitle);
+                            // 使用完整的搜索URL，尝试直接执行搜索
+                            window.open('https://zh.znanjing.ru/s/?q=' + encodedTitle, '_blank');
+                        }).catch(function (err) {
+                            console.error('Failed to copy book title: ', err);
+                            // 即使复制失败，也打开Z-Library网站，并通过URL参数传递搜索关键词，尝试直接执行搜索操作
+                            const encodedTitle = encodeURIComponent(bookTitle);
+                            // 使用完整的搜索URL，尝试直接执行搜索
+                            window.open('https://zh.znanjing.ru/s/?q=' + encodedTitle, '_blank');
+                        });
+                    }
+                    // 关闭右键菜单
+                    contextMenu.style.display = 'none';
+                }
+            });
+        }
+    }
+
+    // 点击页面其他地方关闭右键菜单
+    document.addEventListener('click', function (e) {
+        const contextMenu = document.getElementById('context-menu');
+        if (contextMenu && !contextMenu.contains(e.target)) {
+            contextMenu.style.display = 'none';
+        }
+    });
 }
 
 // 随机推荐书籍
@@ -439,10 +756,61 @@ function recommendRandomBook() {
     // 显示推荐结果
     const recommendedBookElement = document.getElementById('recommended-book');
     recommendedBookElement.innerHTML = `
-        <h3>${selectedBook.title}</h3>
+        <div style="position: relative;">
+            <h3 id="current-recommended-book" data-book-id="${selectedBook.id}" data-book-title="${selectedBook.title}">${selectedBook.title}</h3>
+            <div class="tooltip" style="position: absolute; top: 50%; left: -10px; transform: translate(-100%, -50%); background: rgba(255, 255, 255, 0.8); border: 1px solid black; color: gray; font-size: 12px; padding: 4px 8px; white-space: nowrap; display: none; z-index: 1000;">右键跳转zlibrary</div>
+        </div>
         <p>已添加到主页推荐</p>
         <p>开始时间：${formatDate(selectedBook.startDate)}</p>
     `;
+
+    // 为随机推荐的书籍添加右键菜单事件
+    const currentRecommendedBook = document.getElementById('current-recommended-book');
+    if (currentRecommendedBook) {
+        // 添加鼠标悬停事件
+        currentRecommendedBook.addEventListener('mouseover', function (e) {
+            const tooltip = this.parentElement.querySelector('.tooltip');
+            if (tooltip) {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.parentElement.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.parentElement.getBoundingClientRect().top) + 'px';
+                tooltip.style.display = 'block';
+            }
+        });
+
+        currentRecommendedBook.addEventListener('mouseout', function () {
+            const tooltip = this.parentElement.querySelector('.tooltip');
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // 添加鼠标移动事件，使提示框跟随鼠标
+        currentRecommendedBook.addEventListener('mousemove', function (e) {
+            const tooltip = this.parentElement.querySelector('.tooltip');
+            if (tooltip && tooltip.style.display === 'block') {
+                // 调整提示框的位置到鼠标左侧
+                tooltip.style.left = (e.clientX - this.parentElement.getBoundingClientRect().left - 10) + 'px';
+                tooltip.style.top = (e.clientY - this.parentElement.getBoundingClientRect().top) + 'px';
+            }
+        });
+
+        currentRecommendedBook.addEventListener('contextmenu', function (e) {
+            e.preventDefault(); // 阻止默认右键菜单
+            const bookTitle = this.dataset.bookTitle;
+
+            // 显示自定义右键菜单
+            const contextMenu = document.getElementById('context-menu');
+            if (contextMenu) {
+                contextMenu.style.display = 'block';
+                contextMenu.style.left = e.clientX + 'px';
+                contextMenu.style.top = e.clientY + 'px';
+
+                // 存储当前书籍标题
+                contextMenu.dataset.bookTitle = bookTitle;
+            }
+        });
+    }
 
     // 更新历史推荐
     renderHistoryRecommendations();
@@ -462,10 +830,54 @@ function setupReviewPage() {
     setTimeout(setupReviewActions, 100);
 }
 
+// 设置评论删除模态框
+function setupCommentDeleteModal() {
+    // 这个函数现在是空的，因为我们已经在setupModals函数中处理了评论删除模态框
+    // 保留这个函数是为了保持代码的一致性
+}
+
 // 设置批量删除功能
 function setupBatchDelete() {
     const batchDeleteBtn = document.getElementById('batch-delete');
     if (batchDeleteBtn) {
+        // 设置相对定位，以便提示框绝对定位
+        batchDeleteBtn.style.position = 'relative';
+
+        // 创建提示框
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.style.position = 'absolute';
+        tooltip.style.bottom = '100%';
+        tooltip.style.left = '50%';
+        tooltip.style.transform = 'translateX(-50%) translateY(-5px)';
+        tooltip.style.background = 'rgba(255, 255, 255, 0.9)';
+        tooltip.style.border = '1px solid black';
+        tooltip.style.color = 'gray';
+        tooltip.style.fontSize = '12px';
+        tooltip.style.padding = '6px 10px';
+        tooltip.style.whiteSpace = 'nowrap';
+        tooltip.style.display = 'none';
+        tooltip.style.zIndex = '9999'; // 提高z-index确保不被遮挡
+        tooltip.style.pointerEvents = 'none'; // 确保提示框不干扰鼠标事件
+        tooltip.textContent = '单击后选择要删除的对象，再单击';
+
+        // 将提示框添加到批量删除按钮
+        batchDeleteBtn.appendChild(tooltip);
+
+        // 添加鼠标悬停事件
+        batchDeleteBtn.addEventListener('mouseover', function (e) {
+            if (tooltip) {
+                // 将提示框固定在按钮上方
+                tooltip.style.display = 'block';
+            }
+        });
+
+        batchDeleteBtn.addEventListener('mouseout', function (e) {
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
         batchDeleteBtn.addEventListener('click', function () {
             if (isBatchMode) {
                 // 执行批量删除
@@ -587,6 +999,56 @@ function setupCalendar() {
     const confirmDateBtn = document.getElementById('confirm-date');
 
     if (timeBtn) {
+        // 设置相对定位，以便提示框绝对定位
+        timeBtn.style.position = 'relative';
+
+        // 创建提示框
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.style.position = 'absolute';
+        tooltip.style.top = '50%';
+        tooltip.style.left = '-10px';
+        tooltip.style.transform = 'translate(-100%, -50%)';
+        tooltip.style.background = 'rgba(255, 255, 255, 0.8)';
+        tooltip.style.border = '1px solid black';
+        tooltip.style.color = 'gray';
+        tooltip.style.fontSize = '12px';
+        tooltip.style.padding = '4px 8px';
+        tooltip.style.whiteSpace = 'nowrap';
+        tooltip.style.display = 'none';
+        tooltip.style.zIndex = '1000';
+        tooltip.textContent = '单击按时间分类，双击选时间';
+
+        // 将提示框添加到时间键按钮
+        timeBtn.appendChild(tooltip);
+
+        // 添加鼠标悬停事件
+        timeBtn.addEventListener('mouseover', function (e) {
+            if (tooltip) {
+                // 调整提示框的位置到鼠标左侧
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                tooltip.style.top = (e.clientY - rect.top) + 'px';
+                tooltip.style.display = 'block';
+            }
+        });
+
+        timeBtn.addEventListener('mouseout', function () {
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // 添加鼠标移动事件，使提示框跟随鼠标
+        timeBtn.addEventListener('mousemove', function (e) {
+            if (tooltip && tooltip.style.display === 'block') {
+                // 调整提示框的位置到鼠标左侧
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                tooltip.style.top = (e.clientY - rect.top) + 'px';
+            }
+        });
+
         timeBtn.addEventListener('click', () => {
             clickCount++;
             if (clickCount === 1) {
@@ -648,6 +1110,56 @@ function setupBookSearchBox() {
     const confirmBookBtn = document.getElementById('confirm-book');
 
     if (bookBtn) {
+        // 设置相对定位，以便提示框绝对定位
+        bookBtn.style.position = 'relative';
+
+        // 创建提示框
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.style.position = 'absolute';
+        tooltip.style.top = '50%';
+        tooltip.style.left = '-10px';
+        tooltip.style.transform = 'translate(-100%, -50%)';
+        tooltip.style.background = 'rgba(255, 255, 255, 0.8)';
+        tooltip.style.border = '1px solid black';
+        tooltip.style.color = 'gray';
+        tooltip.style.fontSize = '12px';
+        tooltip.style.padding = '4px 8px';
+        tooltip.style.whiteSpace = 'nowrap';
+        tooltip.style.display = 'none';
+        tooltip.style.zIndex = '1000';
+        tooltip.textContent = '单击按书名分类，双击选书名';
+
+        // 将提示框添加到书名键按钮
+        bookBtn.appendChild(tooltip);
+
+        // 添加鼠标悬停事件
+        bookBtn.addEventListener('mouseover', function (e) {
+            if (tooltip) {
+                // 调整提示框的位置到鼠标左侧
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                tooltip.style.top = (e.clientY - rect.top) + 'px';
+                tooltip.style.display = 'block';
+            }
+        });
+
+        bookBtn.addEventListener('mouseout', function () {
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        // 添加鼠标移动事件，使提示框跟随鼠标
+        bookBtn.addEventListener('mousemove', function (e) {
+            if (tooltip && tooltip.style.display === 'block') {
+                // 调整提示框的位置到鼠标左侧
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                tooltip.style.top = (e.clientY - rect.top) + 'px';
+            }
+        });
+
         bookBtn.addEventListener('click', () => {
             bookClickCount++;
             if (bookClickCount === 1) {
@@ -968,22 +1480,28 @@ function renderReviews() {
         const sortedDates = Object.keys(reviewsByDate).sort((a, b) => new Date(a) - new Date(b));
 
         sortedDates.forEach(date => {
-            const dateReviews = reviewsByDate[date];
-            const dateContainer = document.createElement('div');
-            dateContainer.className = 'date-review-container';
-            dateContainer.dataset.date = date;
+            let dateReviews = reviewsByDate[date];
+            // 过滤掉空评论或无效评论
+            dateReviews = dateReviews.filter(review => review && review.text);
 
-            dateContainer.innerHTML = `<h3>${date}</h3>`;
+            // 只有当该日期有评论时，才显示日期框
+            if (dateReviews.length > 0) {
+                const dateContainer = document.createElement('div');
+                dateContainer.className = 'date-review-container';
+                dateContainer.dataset.date = date;
 
-            dateReviews.forEach((review, index) => {
-                const book = books.find(b => b.id === review.bookId);
-                if (book) {
-                    const reviewElement = createReviewElement(review, index + 1, book.title);
-                    dateContainer.appendChild(reviewElement);
-                }
-            });
+                dateContainer.innerHTML = `<h3>${date}</h3>`;
 
-            reviewList.appendChild(dateContainer);
+                dateReviews.forEach((review, index) => {
+                    const book = books.find(b => b.id === review.bookId);
+                    if (book) {
+                        const reviewElement = createReviewElement(review, index + 1, book.title);
+                        dateContainer.appendChild(reviewElement);
+                    }
+                });
+
+                reviewList.appendChild(dateContainer);
+            }
         });
     } else {
         // 按书分区
@@ -1001,6 +1519,7 @@ function renderReviews() {
                 const bookContainer = document.createElement('div');
                 bookContainer.className = 'book-review-container';
                 bookContainer.dataset.bookId = bookId;
+                bookContainer.style.position = 'relative';
 
                 // 按时间排序
                 const sortedReviews = [...bookReviews].sort((a, b) => new Date(a.date) - new Date(b.date));
@@ -1015,6 +1534,66 @@ function renderReviews() {
                     openBookModal();
                 });
                 bookContainer.appendChild(bookDot);
+
+                // 添加悬停提示：点击蓝点可修改删除
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tooltip';
+                tooltip.style.position = 'absolute';
+                tooltip.style.top = '50%';
+                tooltip.style.left = '-10px';
+                tooltip.style.transform = 'translate(-100%, -50%)';
+                tooltip.style.background = 'rgba(255, 255, 255, 0.8)';
+                tooltip.style.border = '1px solid black';
+                tooltip.style.color = 'gray';
+                tooltip.style.fontSize = '12px';
+                tooltip.style.padding = '4px 8px';
+                tooltip.style.whiteSpace = 'nowrap';
+                tooltip.style.display = 'none';
+                tooltip.style.zIndex = '1000';
+                tooltip.textContent = '点击蓝点可修改删除';
+
+                // 将提示框添加到书籍容器
+                bookContainer.appendChild(tooltip);
+
+                // 添加鼠标悬停事件
+                bookContainer.addEventListener('mouseover', function (e) {
+                    // 检查鼠标是否在评论div上，如果是则不显示提示
+                    if (e.target.closest('.review-item')) {
+                        return;
+                    }
+                    if (tooltip) {
+                        // 调整提示框的位置到鼠标左侧
+                        const rect = this.getBoundingClientRect();
+                        tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                        tooltip.style.top = (e.clientY - rect.top) + 'px';
+                        tooltip.style.transform = 'translate(-100%, -50%)';
+                        tooltip.style.display = 'block';
+                    }
+                });
+
+                bookContainer.addEventListener('mouseout', function (e) {
+                    // 检查鼠标是否仍然在书框内（不在评论div上）
+                    if (!this.contains(e.relatedTarget) || e.relatedTarget.closest('.review-item')) {
+                        if (tooltip) {
+                            tooltip.style.display = 'none';
+                        }
+                    }
+                });
+
+                // 添加鼠标移动事件，使提示框跟随鼠标
+                bookContainer.addEventListener('mousemove', function (e) {
+                    // 检查鼠标是否在评论div上，如果是则不更新提示位置
+                    if (e.target.closest('.review-item')) {
+                        return;
+                    }
+                    if (tooltip && tooltip.style.display === 'block') {
+                        // 调整提示框的位置到鼠标左侧
+                        const rect = this.getBoundingClientRect();
+                        tooltip.style.left = (e.clientX - rect.left - 10) + 'px';
+                        tooltip.style.top = (e.clientY - rect.top) + 'px';
+                        tooltip.style.transform = 'translate(-100%, -50%)';
+                    }
+                });
 
                 sortedReviews.forEach((review, index) => {
                     const reviewElement = createReviewElement(review, index + 1);
@@ -1036,6 +1615,7 @@ function createReviewElement(review, index, bookTitle) {
     reviewElement.className = 'review-item';
     reviewElement.dataset.reviewId = review.id;
     reviewElement.draggable = true; // 启用拖动功能
+    reviewElement.style.position = 'relative';
 
     const checkboxHtml = isBatchMode ? `<input type="checkbox" class="review-checkbox" data-review-id="${review.id}">` : '';
 
@@ -1045,6 +1625,7 @@ function createReviewElement(review, index, bookTitle) {
             <p>${review.text}</p>
             <span class="review-time">${review.date} - ${bookTitle}</span>
             ${checkboxHtml}
+            <div class="tooltip" style="position: absolute; top: 50%; left: -10px; transform: translate(-100%, -50%); background: rgba(255, 255, 255, 0.8); border: 1px solid black; color: gray; font-size: 12px; padding: 4px 8px; white-space: nowrap; display: none; z-index: 1000;">双击修改，拖动至垃圾桶删除</div>
         `;
     } else {
         reviewElement.innerHTML = `
@@ -1052,8 +1633,37 @@ function createReviewElement(review, index, bookTitle) {
             <p>${review.text}</p>
             <span class="review-time">${review.date}</span>
             ${checkboxHtml}
+            <div class="tooltip" style="position: absolute; top: 50%; left: -10px; transform: translate(-100%, -50%); background: rgba(255, 255, 255, 0.8); border: 1px solid black; color: gray; font-size: 12px; padding: 4px 8px; white-space: nowrap; display: none; z-index: 1000;">双击修改，拖动至垃圾桶删除</div>
         `;
     }
+
+    // 添加鼠标悬停事件
+    reviewElement.addEventListener('mouseover', function (e) {
+        const tooltip = this.querySelector('.tooltip');
+        if (tooltip) {
+            // 调整提示框的位置到鼠标左侧
+            tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+            tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+            tooltip.style.display = 'block';
+        }
+    });
+
+    reviewElement.addEventListener('mouseout', function () {
+        const tooltip = this.querySelector('.tooltip');
+        if (tooltip) {
+            tooltip.style.display = 'none';
+        }
+    });
+
+    // 添加鼠标移动事件，使提示框跟随鼠标
+    reviewElement.addEventListener('mousemove', function (e) {
+        const tooltip = this.querySelector('.tooltip');
+        if (tooltip && tooltip.style.display === 'block') {
+            // 调整提示框的位置到鼠标左侧
+            tooltip.style.left = (e.clientX - this.getBoundingClientRect().left - 10) + 'px';
+            tooltip.style.top = (e.clientY - this.getBoundingClientRect().top) + 'px';
+        }
+    });
 
     // 添加拖动事件监听器
     reviewElement.addEventListener('dragstart', function (e) {
@@ -1238,11 +1848,12 @@ function setupModals() {
     // 确认删除推荐书籍
     const deleteModal = document.getElementById('delete-modal');
     if (deleteModal) {
-        const deleteBtn = deleteModal.querySelector('.delete-btn');
-        const cancelBtn = deleteModal.querySelector('.cancel-btn');
+        const removeFromFeaturedBtn = document.getElementById('remove-from-featured');
+        const clearStartTimeBtn = document.getElementById('clear-start-time');
+        const deleteAllBtn = document.getElementById('delete-all');
 
-        if (deleteBtn) {
-            deleteBtn.addEventListener('click', function () {
+        if (removeFromFeaturedBtn) {
+            removeFromFeaturedBtn.addEventListener('click', function () {
                 if (currentDeleteBook) {
                     // 从特色书籍中删除
                     featuredBooks = featuredBooks.filter(book => book.id !== currentDeleteBook);
@@ -1254,16 +1865,57 @@ function setupModals() {
             });
         }
 
-        if (cancelBtn) {
-            cancelBtn.addEventListener('click', closeModals);
+        if (clearStartTimeBtn) {
+            clearStartTimeBtn.addEventListener('click', function () {
+                if (currentDeleteBook) {
+                    // 清除开始时间
+                    const book = books.find(b => b.id === currentDeleteBook);
+                    if (book) {
+                        book.startDate = null;
+                        book.endDate = null;
+                        saveBookTimes();
+                        renderFeaturedBooks();
+                        renderAllBooks();
+                        closeModals();
+                    }
+                }
+            });
+        }
+
+        if (deleteAllBtn) {
+            deleteAllBtn.addEventListener('click', function () {
+                if (currentDeleteBook) {
+                    // 从特色书籍中删除
+                    featuredBooks = featuredBooks.filter(book => book.id !== currentDeleteBook);
+                    saveFeaturedBooks();
+                    // 清除时间
+                    const book = books.find(b => b.id === currentDeleteBook);
+                    if (book) {
+                        book.startDate = null;
+                        book.endDate = null;
+                        saveBookTimes();
+                    }
+                    // 从已删除书籍中添加
+                    const deletedBooks = localStorage.getItem('deletedBooks');
+                    const deletedIds = deletedBooks ? JSON.parse(deletedBooks) : [];
+                    if (!deletedIds.includes(currentDeleteBook)) {
+                        deletedIds.push(currentDeleteBook);
+                        saveDeletedBooks(deletedIds);
+                    }
+                    renderFeaturedBooks();
+                    renderAllBooks();
+                    closeModals();
+                }
+            });
         }
     }
 
     // 确认删除评论
     const commentDeleteModal = document.getElementById('comment-delete-modal');
     if (commentDeleteModal) {
-        const deleteBtn = commentDeleteModal.querySelector('.delete-btn');
-        const cancelBtn = commentDeleteModal.querySelector('.cancel-btn');
+        const deleteBtn = document.getElementById('confirm-comment-delete');
+        const cancelBtn = document.getElementById('cancel-comment-delete');
+        const closeBtn = commentDeleteModal.querySelector('.close');
 
         if (deleteBtn) {
             deleteBtn.addEventListener('click', function () {
@@ -1280,6 +1932,185 @@ function setupModals() {
         if (cancelBtn) {
             cancelBtn.addEventListener('click', closeModals);
         }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 评论操作模态框
+    const reviewModal = document.getElementById('review-modal');
+    if (reviewModal) {
+        const editReviewBtn = document.getElementById('edit-review');
+        const deleteReviewBtn = document.getElementById('delete-review');
+        const closeBtn = reviewModal.querySelector('.close');
+
+        if (editReviewBtn) {
+            editReviewBtn.addEventListener('click', function () {
+                if (currentReviewId) {
+                    // 进入编辑模式
+                    const review = reviews.find(r => r.id === currentReviewId);
+                    if (review) {
+                        const editReviewModal = document.getElementById('edit-review-modal');
+                        if (editReviewModal) {
+                            const editReviewText = document.getElementById('edit-review-text');
+                            if (editReviewText) {
+                                editReviewText.value = review.text;
+                            }
+                            editReviewModal.style.display = 'block';
+                        }
+                    }
+                }
+            });
+        }
+
+        if (deleteReviewBtn) {
+            deleteReviewBtn.addEventListener('click', function () {
+                if (currentReviewId) {
+                    // 打开评论删除模态框
+                    openCommentDeleteModal(currentReviewId);
+                }
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 编辑评论模态框
+    const editReviewModal = document.getElementById('edit-review-modal');
+    if (editReviewModal) {
+        const saveReviewBtn = document.getElementById('save-review');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const closeBtn = editReviewModal.querySelector('.close');
+
+        if (saveReviewBtn) {
+            saveReviewBtn.addEventListener('click', function () {
+                if (currentReviewId) {
+                    const editReviewText = document.getElementById('edit-review-text');
+                    if (editReviewText) {
+                        const review = reviews.find(r => r.id === currentReviewId);
+                        if (review) {
+                            review.text = editReviewText.value.trim();
+                            saveReviews();
+                            renderReviews();
+                            closeModals();
+                        }
+                    }
+                }
+            });
+        }
+
+        if (cancelEditBtn) {
+            cancelEditBtn.addEventListener('click', closeModals);
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 书籍操作模态框
+    const bookModal = document.getElementById('book-modal');
+    if (bookModal) {
+        const addBookReviewBtn = document.getElementById('add-book-review');
+        const deleteBookReviewsBtn = document.getElementById('delete-book-reviews');
+        const closeBtn = bookModal.querySelector('.close');
+
+        if (addBookReviewBtn) {
+            addBookReviewBtn.addEventListener('click', function () {
+                if (currentBookId) {
+                    // 打开评论输入框并选择当前书籍
+                    const book = books.find(b => b.id === currentBookId);
+                    if (book) {
+                        const bookSearch = document.getElementById('book-search');
+                        if (bookSearch) {
+                            bookSearch.value = book.title;
+                            selectedBookId = currentBookId;
+                        }
+                        // 滚动到评论输入区域
+                        const reviewInputSection = document.querySelector('.review-input-section');
+                        if (reviewInputSection) {
+                            reviewInputSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                    closeModals();
+                }
+            });
+        }
+
+        if (deleteBookReviewsBtn) {
+            deleteBookReviewsBtn.addEventListener('click', function () {
+                if (currentBookId) {
+                    // 删除该书籍的所有评论
+                    if (confirm('确定要删除该书籍的所有评论吗？')) {
+                        reviews = reviews.filter(review => review.bookId !== currentBookId);
+                        saveReviews();
+                        renderReviews();
+                        closeModals();
+                    }
+                }
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 删除警告弹窗
+    const deleteWarningModal = document.getElementById('delete-warning-modal');
+    if (deleteWarningModal) {
+        const confirmBtn = document.getElementById('confirm-delete');
+        const cancelBtn = document.getElementById('cancel-delete');
+        const closeBtn = deleteWarningModal.querySelector('.close');
+
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', function () {
+                // 执行删除操作
+                executeDeleteOperation();
+                // 关闭模态框
+                closeModals();
+            });
+        }
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', closeModals);
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
+    }
+
+    // 添加书籍弹窗
+    const addBookModal = document.getElementById('add-book-modal');
+    if (addBookModal) {
+        const confirmBtn = document.getElementById('confirm-add-book');
+        const cancelBtn = document.getElementById('cancel-add-book');
+        const closeBtn = addBookModal.querySelector('.close');
+
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', function () {
+                const newBookTitle = document.getElementById('new-book-title').value.trim();
+                if (newBookTitle) {
+                    addNewBook(newBookTitle);
+                    // 清空输入框
+                    document.getElementById('new-book-title').value = '';
+                    // 关闭模态框
+                    closeModals();
+                }
+            });
+        }
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', closeModals);
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeModals);
+        }
     }
 }
 
@@ -1290,6 +2121,173 @@ function openDeleteModal(bookId) {
     if (deleteModal) {
         deleteModal.style.display = 'block';
     }
+}
+
+// 全局变量，用于存储当前要删除的书籍和操作类型
+let currentDeleteOperation = null;
+
+// 打开删除警告弹窗
+function openDeleteWarningModal(bookId, operation) {
+    currentDeleteBook = bookId;
+    currentDeleteOperation = operation;
+    const deleteWarningModal = document.getElementById('delete-warning-modal');
+    if (deleteWarningModal) {
+        deleteWarningModal.style.display = 'block';
+    }
+}
+
+// 执行删除操作
+function executeDeleteOperation() {
+    if (!currentDeleteBook || !currentDeleteOperation) return;
+
+    const bookId = currentDeleteBook;
+    const book = books.find(b => b.id === bookId);
+    const bookTitle = book ? book.title : '未知书籍';
+
+    if (currentDeleteOperation === 'perm') {
+        // 永久删除书籍
+        // 从特色书籍中删除
+        featuredBooks = featuredBooks.filter(book => book.id !== bookId);
+        saveFeaturedBooks();
+        // 从已删除书籍中添加
+        const deletedBooks = localStorage.getItem('deletedBooks');
+        const deletedIds = deletedBooks ? JSON.parse(deletedBooks) : [];
+        if (!deletedIds.includes(bookId)) {
+            deletedIds.push(bookId);
+            saveDeletedBooks(deletedIds);
+        }
+        // 重新加载书籍数据
+        processBookData();
+    } else if (currentDeleteOperation === 'record') {
+        // 记录后删除
+        if (book) {
+            // 创建评论记录
+            let reviewText = `书籍：${book.title}`;
+            if (book.startDate) {
+                const startDateStr = formatDate(book.startDate);
+                const endDateStr = book.endDate ? formatDate(book.endDate) : '';
+                reviewText += `\n阅读时间：${startDateStr}${endDateStr ? ` - ${endDateStr}` : ''}`;
+                // 添加一条"年月日-年月日"格式的评论
+                const timeReviewText = `${startDateStr}${endDateStr ? ` - ${endDateStr}` : ''}`;
+                const timeReview = {
+                    id: Date.now() + 1, // 确保ID唯一
+                    bookId,
+                    text: timeReviewText,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                reviews.push(timeReview);
+            }
+            const newReview = {
+                id: Date.now(),
+                bookId,
+                text: reviewText,
+                date: new Date().toISOString().split('T')[0]
+            };
+            reviews.push(newReview);
+            saveReviews();
+        }
+        // 从特色书籍中删除
+        featuredBooks = featuredBooks.filter(b => b.id !== bookId);
+        saveFeaturedBooks();
+        // 从已删除书籍中添加
+        const deletedBooks = localStorage.getItem('deletedBooks');
+        const deletedIds = deletedBooks ? JSON.parse(deletedBooks) : [];
+        if (!deletedIds.includes(bookId)) {
+            deletedIds.push(bookId);
+            saveDeletedBooks(deletedIds);
+        }
+        // 重新加载书籍数据
+        processBookData();
+        // 显示提示
+        alert(`已为《${bookTitle}》创建评论记录并删除书籍`);
+    }
+
+    // 重置全局变量
+    currentDeleteBook = null;
+    currentDeleteOperation = null;
+    // 关闭模态框
+    closeModals();
+}
+
+// 添加新书籍
+function addNewBook(bookName) {
+    // 生成唯一ID
+    const newId = Date.now();
+    // 创建新书籍对象
+    const newBook = {
+        id: newId,
+        title: bookName,
+        startDate: null,
+        endDate: null
+    };
+    // 将新书籍添加到书籍列表中
+    books.push(newBook);
+    // 保存书籍数据
+    saveBookTimes();
+    // 保存新书籍到本地存储
+    const addedBooks = localStorage.getItem('addedBooks');
+    const existingAddedBooks = addedBooks ? JSON.parse(addedBooks) : [];
+    existingAddedBooks.push(newBook);
+    localStorage.setItem('addedBooks', JSON.stringify(existingAddedBooks));
+    // 确保新书籍不会被已删除书籍列表过滤掉
+    const deletedBooks = localStorage.getItem('deletedBooks');
+    const deletedIds = deletedBooks ? JSON.parse(deletedBooks) : [];
+    // 如果新书籍ID在已删除列表中，移除它
+    if (deletedIds.includes(newId)) {
+        const updatedDeletedIds = deletedIds.filter(id => id !== newId);
+        saveDeletedBooks(updatedDeletedIds);
+    }
+    // 重新加载书籍数据
+    processBookData();
+    // 显示添加成功的提示
+    alert('添加成功');
+}
+
+// 为图片添加悬停提示
+function addImageTooltips() {
+    document.querySelectorAll('.logo-img').forEach(img => {
+        // 设置相对定位，以便提示框绝对定位
+        const parent = img.parentElement;
+        if (parent) {
+            parent.style.position = 'relative';
+        }
+
+        // 创建提示框
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.style.position = 'absolute';
+        tooltip.style.bottom = '-30px';
+        tooltip.style.left = '50%';
+        tooltip.style.transform = 'translateX(-50%)';
+        tooltip.style.background = 'rgba(255, 255, 255, 0.8)';
+        tooltip.style.border = '1px solid black';
+        tooltip.style.color = 'gray';
+        tooltip.style.fontSize = '12px';
+        tooltip.style.padding = '4px 8px';
+        tooltip.style.whiteSpace = 'nowrap';
+        tooltip.style.display = 'none';
+        tooltip.style.zIndex = '1000';
+        tooltip.textContent = '返回首页顶部';
+
+        // 将提示框添加到父元素
+        if (parent) {
+            parent.appendChild(tooltip);
+        }
+
+        // 添加鼠标悬停事件
+        img.addEventListener('mouseover', function (e) {
+            if (tooltip) {
+                // 固定提示框在照片下面
+                tooltip.style.display = 'block';
+            }
+        });
+
+        img.addEventListener('mouseout', function () {
+            if (tooltip) {
+                tooltip.style.display = 'none';
+            }
+        });
+    });
 }
 
 // 页面加载完成后初始化

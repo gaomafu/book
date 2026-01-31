@@ -1408,3 +1408,31 @@ section h2 {
         margin-top: 1rem;
     }
 }
+
+/* 右键菜单样式 */
+.context-menu {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    background-color: #fefefe;
+    border: 1px solid #888;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 5px 0;
+}
+
+.context-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.context-menu button:hover {
+    background-color: #f1f1f1;
+}
